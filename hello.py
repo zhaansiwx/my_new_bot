@@ -25,6 +25,9 @@ logging.basicConfig(level=logging.INFO)
 
 TOKEN = os.environ.get('TOKEN')
 
+session = AiohttpSession(proxy="http://proxy.server:3128")
+bot = Bot(token=TOKEN, session=session)
+
 dp = Dispatcher(storage=MemoryStorage())
 router = Router()
 dp.include_router(router)
