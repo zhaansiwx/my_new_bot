@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Кітапхана</title>
+</head>
+<body>
+  <h2>Кітаптар</h2>
+
+  <input id="title" placeholder="Атауы">
+  <input id="author" placeholder="Автор">
+  <button onclick="addBook()">Қосу</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    const API = "http://127.0.0.1:8000";
+    const list = document.getElementById("list");
+
+    function loadBooks() {
+      fetch(API + "/books")
+        .then(r => r.json())
+        .then(data => {
+          list.innerHTML = "";
+          data.forEach(function (b) {
+            const li = document.createElement("li");
+            li.textContent = b.title + " — " + b.author + " ";
+
+            const edit = document.createElement("button");
+            edit.textContent = "✏️";
+            edit.onclick = function () {
+              const title = prompt("Жаңа атауы:", b.title);
+              const author = prompt("Жаңа автор:", b.author);
+              if (!title || !author) return;
+              fetch(API + "/books/" + b.id, {
+                method: "PUT",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({title, author})
+              }).then(loadBooks);
+            };
+
+            const del = document.createElement("button");
+            del.textContent = "🗑";
+            del.onclick = function () {
+              fetch(API + "/books/" + b.id, {method: "DELETE"}).then(loadBooks);
+            };
+
+            li.appendChild(edit);
+            li.appendChild(del);
+            list.appendChild(li);
+          });
+        });
+    }
+
+    function addBook() {
+      const title = document.getElementById("title").value;
+      const author = document.getElementById("author").value;
+      if (!title || !author) return;
+      fetch(API + "/books", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({title, author})
+      }).then(() => {
+        document.getElementById("title").value = "";
+        document.getElementById("author").value = "";
+        loadBooks();
+      });
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>

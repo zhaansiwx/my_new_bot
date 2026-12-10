@@ -1,0 +1,76 @@
+{
+    "6277610440": {
+        "name": "Жансая",
+        "favorite_genre": "романтика",
+        "favorite_book": "дневник памяти",
+        "lists": {
+            "read": [
+                "Винни-Пух и все-все-все"
+            ],
+            "planned": [
+                "Дюна",
+                "Война и мир"
+            ],
+            "reading": [
+                "Унесенные ветром"
+            ],
+            "favorite": [
+                "Человек в поисках смысла"
+            ],
+            "dropped": [
+                "Космос"
+            ]
+        }
+    },
+    "840863719": {
+        "name": "Айнур",
+        "favorite_genre": "Романы",
+        "favorite_book": "Тауқымет"
+    },
+    "1250230117": {
+        "name": "Мадина",
+        "favorite_genre": "детектив",
+        "favorite_book": "Десять негриятт"
+    },
+    "8422865403": {
+        "name": "Каусар",
+        "favorite_genre": "Детектив",
+        "favorite_book": "Агата Кристи «Большая четверка»",
+        "lists": {
+            "read": [],
+            "planned": [
+                "Остров проклятых",
+                "Краткая история времени"
+            ],
+            "reading": [],
+            "favorite": [],
+            "dropped": []
+        }
+    },
+    "6435704256": {
+        "name": "Раба",
+        "favorite_genre": "Дететик",
+        "favorite_book": "Дни нашей жизни",
+        "lists": {
+            "read": [],
+            "planned": [],
+            "reading": [],
+            "favorite": [],
+            "dropped": []
+        }
+    },
+    "1226741773": {
+        "name": "нурия",
+        "favorite_genre": "детектив",
+        "favorite_book": "своя комната",
+        "lists": {
+            "read": [],
+            "planned": [],
+            "reading": [],
+            "favorite": [],
+            "dropped": [
+                "Герой нашего времени"
+            ]
+        }
+    }
+}
