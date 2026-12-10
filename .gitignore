@@ -1,8 +1,4 @@
-.env
-__pycache__/
-*.pyc
-users.json
-.venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
